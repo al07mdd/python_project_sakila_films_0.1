@@ -169,14 +169,22 @@ def genre_year_search(connection):
         return
 
     try:
-        year_start = int(input_dialog(
+        year_start_str = input_dialog(
             title="Начальный год",
             text=f"Введите начальный год ({year_range[0]} - {year_range[1]}):",
-            style=win98_style).run().strip())
-        year_end = int(input_dialog(
+            style=win98_style).run().strip()
+        year_end_str = input_dialog(
             title="Конечный год",
-            text=f"Введите конечный год ({year_range[0]} - {year_range[1]}):",
-            style=win98_style).run().strip())
+            text=f"Введите конечный год ({year_range[0]} - {year_range[1]}), "
+                 f"или оставьте пустым для поиска только по {year_start_str}:",
+            style=win98_style).run().strip()
+
+        year_start = int(year_start_str)
+        if year_end_str == "":
+            year_end = year_start   # одиночный год
+        else:
+            year_end = int(year_end_str)
+
     except:
         message_dialog(title="Ошибка", text="Некорректный ввод года.", style=win98_style).run()
         return
